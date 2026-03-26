@@ -1,0 +1,57 @@
+# Parking Lot Detection Configuration
+
+# Model Settings
+model:
+  vehicle_detector: "yolov8n.pt"  # YOLOv8 nano for vehicle detection
+  parking_detector: "yolov8n.pt"  # YOLOv8 nano for parking space detection
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+
+# Detection Classes
+classes:
+  vehicles: ["car", "truck", "bus", "motorcycle", "bicycle"]
+  parking_spaces: ["occupied", "empty"]
+
+# Image Processing
+image:
+  input_size: 640
+  max_width: 1920
+  max_height: 1440
+  auto_resize: true
+
+# Video Processing
+video:
+  fps: 30
+  frame_skip: 1  # Process every nth frame
+  max_resolution: [1920, 1080]
+  codec: "mp4v"
+
+# Detection Settings
+detection:
+  min_vehicle_confidence: 0.5
+  min_space_confidence: 0.5
+  nms_iou_threshold: 0.45
+  max_detections: 300
+
+# Output Settings
+output:
+  save_images: true
+  save_video: true
+  save_annotations: true
+  output_format: "jpg"  # jpg, png, webp
+  annotation_format: "json"  # json, xml, yolo
+
+# Performance
+performance:
+  device: "cuda"  # cuda or cpu
+  batch_size: 1
+  workers: 4
+  half_precision: false  # Use FP16 for faster inference
+
+# Display Settings
+display:
+  show_detections: true
+  show_confidence: true
+  show_parking_status: true
+  font_size: 0.6
+  line_thickness: 2
